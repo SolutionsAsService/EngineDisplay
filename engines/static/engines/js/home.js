@@ -1,7 +1,7 @@
 // Landing plate: all three engines in one orthographic view, at one scale,
 // turning on one shared crank angle.
 import * as THREE from 'three';
-import { makeRenderer, makeScene, loadEngine, loadIndex, fireAngles, fmt } from './engine-core.js';
+import { makeRenderer, makeScene, loadEngine, loadIndex, fireAngles, fmt, ROOT } from './engine-core.js';
 
 const stage = document.getElementById('stage');
 const canvas = stage.querySelector('canvas');
@@ -69,7 +69,7 @@ function makeTag(rig, i) {
   const e = rig.engine;
   const a = document.createElement('a');
   a.className = `tag tag--${e.id}`;
-  a.href = `${e.id}.html`;
+  a.href = `${ROOT}${e.id}`;
   a.setAttribute('aria-label', `${e.title}, ${fmt(e.displacement_cc)} cc: open the ${e.use.toLowerCase()} engine`);
   a.innerHTML = `<span class="cc">${fmt(e.displacement_cc)} cc</span><span class="nm">${e.use} · ${e.n} cyl</span><span class="go">Take it apart →</span>`;
   stage.appendChild(a);
@@ -83,7 +83,7 @@ canvas.style.cursor = 'default';
 stage.addEventListener('click', (ev) => {
   if (ev.target !== canvas) return;
   const r = canvas.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-  for (const [id, b] of screenRects) if (x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) location.href = `${id}.html`;
+  for (const [id, b] of screenRects) if (x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) location.href = `${ROOT}${id}`;
 });
 stage.addEventListener('pointermove', (ev) => {
   if (ev.target !== canvas) return;
@@ -248,6 +248,6 @@ function fillCompare(list) {
   ];
   const order = ['car', 'diesel', 'aircraft'].map((id) => list.find((e) => e.id === id));
   const t = document.getElementById('compare');
-  t.innerHTML = `<thead><tr><th scope="col"></th>${order.map((e) => `<th scope="col"><a href="${e.id}.html">${e.use}</a></th>`).join('')}</tr></thead>` +
+  t.innerHTML = `<thead><tr><th scope="col"></th>${order.map((e) => `<th scope="col"><a href="${ROOT}${e.id}">${e.use}</a></th>`).join('')}</tr></thead>` +
     `<tbody>${rows.map(([k, f]) => `<tr><th scope="row">${k}</th>${order.map((e) => `<td class="n">${f(e)}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }

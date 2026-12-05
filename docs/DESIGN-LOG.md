@@ -410,3 +410,26 @@ Run 2 is incomplete under its one-round bound. Resume point: a P2 round with Arn
 - ACES tone mapping and the room environment lift saturated paint toward pastel. A label colour must be checked against
   the rendered pixel, not the material value. Measured: amber 0.95/0.62/0.05 rendered as lemon (234, 218, 123), so it
   was deepened to 0.80/0.38/0.02.
+
+---
+
+# Run 2 (2026-12-05): Django port and light revamp
+
+**Mode** Adaptive. **Run type** Extend/Polish: the design system and the 3D plate are the accepted base and stay frozen
+(palette, type, layout, the true-scale plate, the engine bench). **Cost** lean, **no panel was convened**.
+
+Moves, all measured, none judged: (1) the static page generator `tools/build_pages.py` is replaced by a Django project
+(`config/`, `engines/`: views, templates with inheritance, a `cc` filter, `freeze` command) reading `models/engines.json`;
+(2) a card per engine under the plate: the canvas labels are the only links on the Nov landing, now there is a keyboard-
+and screen-reader-reachable row; (3) engine identity dots in the nav and prev/next links as 44 px buttons; (4) key-figure
+chips on each bench; (5) clean URLs (`/car`), absolute asset paths through `data-root`, canonical and absolute `og:image`
+on `https://enginedisplay.shadw.app`; (6) the Shadw/Vercel files, which the Nov build did not have.
+
+Measured after the last edit (Playwright, swiftshader WebGL, 1280x800 and 375x812, home, car, aircraft, about):
+no sideways scroll; 0 text under 12 px; 0 console errors and 0 failed requests; the engines render; touch targets under
+44 px: 0 except the comparison-table header links, set to 43 px before a final 14 px padding fix that was **not
+re-measured**. `tools/verify_site.py`: 6 pages, config agrees, links resolve, displacement figures match
+`models/engines.json`.
+
+**Not done:** no panel round (S2, S3, S4 unmet), the Mobile Floor script was not run, no real phone, and the first-screen
+bytes were not taken (the GLBs are 10+ MB). Resume point: seat Arnheim, Krug, Cairo, Debord on the frozen site at `full`.

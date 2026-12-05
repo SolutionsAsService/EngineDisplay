@@ -30,7 +30,7 @@ export function makeScene(renderer) {
 }
 
 export async function loadEngine(url, onProgress) {
-  const gltf = await loader.loadAsync(url, onProgress);
+  const gltf = await loader.loadAsync(ROOT + url, onProgress);
   return new Rig(gltf.scene);
 }
 
@@ -168,8 +168,10 @@ export function strokeOf(thetaDeg, fireAt) {
   return STROKES[Math.floor(p / 180)];
 }
 
-export async function loadIndex(base = '') {
-  const res = await fetch(base + 'models/engines.json');
+export const ROOT = document.documentElement.dataset.root || '/';
+
+export async function loadIndex() {
+  const res = await fetch(ROOT + 'models/engines.json');
   return (await res.json()).engines;
 }
 

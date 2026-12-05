@@ -1,0 +1,23 @@
+{% extends "engines/base.html" %}{% load static humanize_cc %}
+{% block title %}How it’s made · EngineDisplay{% endblock %}
+{% block desc %}How EngineDisplay’s engines are built as parametric FreeCAD solids, rendered by Django and animated in the browser by slider-crank geometry.{% endblock %}
+{% block body %}
+<section aria-labelledby="h-made" class="first"><div class="wrap">
+  <h2 id="h-made">How the models are made</h2>
+  <p class="lede">Nothing here is a downloaded mesh. One Python script, <code>cad/build_engines.py</code>, builds every part as a solid in FreeCAD {{ freecad }} from a handful of numbers per engine: cylinder count, bore, stroke, rod length, cylinder pitch and crank throw angles. Change a number, run it, then <code>python manage.py freeze</code>, and the block, crank, pistons, rods and the site’s tables all follow.</p>
+  <h3>From solids to the page</h3>
+  <ol class="lede">
+    <li>FreeCAD builds each part with its own origin: pistons at the gudgeon pin, rods at the small end, the crank on its axis.</li>
+    <li>Each face is meshed separately, so edges stay crisp, and written to a GLB with one node per part and the crank geometry (radius, rod length, cylinder axes, throw angles) stored in the file.</li>
+    <li>Django reads <code>models/engines.json</code> and renders every page from it: views in <code>engines/views.py</code>, templates in <code>engines/templates/</code>. <code>manage.py freeze</code> writes them to <code>site/</code> as plain files.</li>
+    <li>In the browser, the pistons and rods are placed every frame by slider-crank geometry, so the animation is the mechanism, not a recorded clip.</li>
+    <li>The same parts are exported as STEP (for any CAD program, offered below) and as STL, which is not offered for download (10 to 55 MB) but is rebuilt by the script; the STL was inspected with the Unified CAD MCP’s <code>cad_inspect_stl_geometry</code>: 0 inverted shells on all three; the full integrity check did not run because the meshes exceed the tool’s triangle limit.</li>
+  </ol>
+  <h3>Downloads</h3>
+  <div class="scroll-x"><table class="spec"><thead><tr><th scope="col">Engine</th><th scope="col">Parts</th><th scope="col">Triangles</th><th scope="col">GLB</th><th scope="col">Files</th></tr></thead><tbody>
+    {% for e in engines %}<tr><th scope="row"><a href="/{{ e.id }}">{{ e.title }}</a></th><td class="n">{{ e.parts }}</td><td class="n">{{ e.triangles|cc }}</td><td class="n">{{ e.glb_mb }} MB</td><td><a class="dl" href="/models/{{ e.id }}.glb" download>GLB</a> · <a class="dl" href="/models/{{ e.id }}.step" download>STEP</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  <h3 class="sp">What is simplified</h3>
+  <p class="lede">These are teaching models, not engineering drawings. Valves, the oil pump, gaskets and fasteners (apart from the connecting-rod cap bolts) are left out. The radial’s link rods are drawn as plain rods all riding one crankpin, rather than hanging off a master rod. Proportions follow the bore, stroke and rod length; detail parts are sized by eye.</p>
+</div></section>
+{% endblock %}

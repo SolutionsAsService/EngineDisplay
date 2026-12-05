@@ -1,0 +1,10 @@
+{
+  "project": "enginedisplay",
+  "static_dir": "site",
+  "routes": [
+    {
+      "pattern": "/",
+      "target": "static"
+    }
+  ]
+}

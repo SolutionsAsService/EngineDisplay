@@ -1,0 +1,35 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "cleanUrls": true,
+  "fluid": true,
+  "outputDirectory": "site",
+  "redirects": [
+    {
+      "source": "/car.html",
+      "destination": "/car",
+      "permanent": true
+    },
+    {
+      "source": "/diesel.html",
+      "destination": "/diesel",
+      "permanent": true
+    },
+    {
+      "source": "/aircraft.html",
+      "destination": "/aircraft",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

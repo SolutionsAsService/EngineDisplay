@@ -1,0 +1,39 @@
+{% extends "engines/base.html" %}{% load static humanize_cc %}
+{% block title %}{{ e.title }} · EngineDisplay{% endblock %}
+{% block desc %}{{ e.title }}: {{ e.displacement_cc|cc }} cc, {{ e.n }} cylinders, firing order {{ e.firing }}. An interactive FreeCAD model you can run, explode and X-ray.{% endblock %}
+{% block head %}<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>{% endblock %}
+{% block body %}
+<div class="bench" data-engine="{{ e.id }}">
+  <div class="viewer" id="viewer">
+    <canvas aria-label="Interactive 3D model of the {{ e.title|lower }}; drag to orbit, scroll or pinch to zoom"></canvas>
+    <div class="hud"><h1>{{ e.title }}</h1><span class="cc">{{ e.displacement_cc|cc }} cc · {{ e.n }} cylinders · {{ e.use }}</span></div>
+    <div class="tip" role="status"></div>
+    <div class="controls">
+      <button class="ctl" id="play" type="button" aria-pressed="true">Pause</button>
+      <label>Speed <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1"></label>
+      <label>Explode <input id="explode" type="range" min="0" max="1.2" step="0.02" value="0"></label>
+      <button class="ctl" id="xray" type="button" aria-pressed="true">X-ray</button>
+    </div>
+  </div>
+  <aside class="panel">
+    <p>{{ e.summary }}</p>
+    <ul class="chips" aria-label="Key figures">
+      <li><b>{{ e.litres }} L</b>displacement</li><li><b>{{ e.n }}</b>cylinders</li><li><b>{{ e.parts }}</b>parts</li>
+    </ul>
+    <table class="spec">
+      <tr><th scope="row">Bore × stroke</th><td class="n">{{ e.bore }} × {{ e.stroke }} mm</td></tr>
+      <tr><th scope="row">Displacement</th><td class="n">{{ e.displacement_cc|cc }} cc</td></tr>
+      <tr><th scope="row">Rod length</th><td class="n">{{ e.rod }} mm ({{ e.rod_ratio_text }} × crank radius)</td></tr>
+      <tr><th scope="row">Firing order</th><td class="n">{{ e.firing }}</td></tr>
+      <tr><th scope="row">Cycle</th><td>{{ e.cycle }}</td></tr>
+    </table>
+    <h3 class="sp">Firing chart <span id="crank" class="crank"></span></h3>
+    <div class="firing" id="firing" aria-live="off"></div>
+    <div class="info" id="info"><b>Pick a part</b>Tap a part in the model or the list below to see what it does.</div>
+    <h3>Parts ({{ e.parts }})</h3>
+    <div class="bom" id="bom"></div>
+    <div class="next">{% for o in others %}<a class="next-{{ o.id }}" href="/{{ o.id }}"><i aria-hidden="true"></i>{{ o.title }} →</a>{% endfor %}</div>
+  </aside>
+</div>
+{% endblock %}
+{% block script %}<script type="module" src="{% static 'engines/js/engine-page.js' %}"></script>{% endblock %}

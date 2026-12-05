@@ -1,0 +1,45 @@
+{% extends "engines/base.html" %}{% load static humanize_cc %}
+{% block title %}EngineDisplay: three engines at one scale{% endblock %}
+{% block desc %}A car inline-four, a turbo diesel six and a nine-cylinder aircraft radial, modelled in FreeCAD and animated at true relative scale.{% endblock %}
+{% block head %}<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>{% endblock %}
+{% block body %}
+<div class="plate">
+  <h1><span>Three engines.</span> <em>One crank angle.</em> <span>One scale.</span></h1>
+  <p class="dek">A car’s {{ engines.0.litres }}-litre four, a truck’s {{ engines.1.litres }}-litre six and an aircraft’s {{ engines.2.litres }}-litre radial, drawn to the same ruler and turning together. A glowing piston has just fired. Pick one to take it apart.</p>
+  <div class="stage" id="stage" aria-label="The three engines side by side at true relative scale, animated">
+    <canvas aria-hidden="true"></canvas>
+    <div class="loading">Loading engines 0/3</div>
+    <div class="scalebar" aria-hidden="true"><span>0.5 m</span><i></i></div>
+    <div class="angle" aria-live="off">Crank <b>0°</b><span></span></div>
+    <button class="ctl" id="play" type="button" aria-pressed="true">Pause</button>
+  </div>
+</div>
+<section aria-labelledby="h-pick"><div class="wrap">
+  <h2 id="h-pick">Open the bench</h2>
+  <ul class="cards">
+    {% for e in engines %}<li class="card card--{{ e.id }}"><a href="/{{ e.id }}">
+      <span class="cc">{{ e.displacement_cc|cc }} cc</span>
+      <span class="nm">{{ e.title }}</span>
+      <span class="facts">{{ e.n }} cylinders · firing {{ e.firing }} · {{ e.parts }} parts</span>
+      <span class="go">Take it apart →</span>
+    </a></li>{% endfor %}
+  </ul>
+</div></section>
+<section aria-labelledby="h-strokes"><div class="wrap">
+  <h2 id="h-strokes">Every one of them does the same four things</h2>
+  <p class="lede">Each cylinder repeats a cycle of four strokes over two turns of the crank. What differs is how many cylinders share the work, how they are arranged, and what lights the fuel.</p>
+  <div class="strokes">
+    <div><b>1</b><h3>Intake</h3>The piston falls and draws in air (and, in a petrol engine, fuel).</div>
+    <div><b>2</b><h3>Compression</h3>It rises and squeezes the charge, in the diesel hard enough to make it hot enough to ignite.</div>
+    <div class="p"><b>3</b><h3>Power</h3>The charge burns and drives the piston down. Its first 70° make the piston crown glow.</div>
+    <div><b>4</b><h3>Exhaust</h3>It rises again and pushes the burnt gas out, ready to start over.</div>
+  </div>
+</div></section>
+<section aria-labelledby="h-compare"><div class="wrap">
+  <h2 id="h-compare">Side by side</h2>
+  <p class="lede">{{ totals.cc|cc }} cc across {{ totals.cylinders }} cylinders and {{ totals.parts }} modelled parts. Every figure below is computed from the CAD source; the envelope is the mesh’s length × width × height.</p>
+  <div class="scroll-x"><table class="spec" id="compare"></table></div>
+  <noscript><p class="lede">The comparison table and the animated plate need JavaScript.</p></noscript>
+</div></section>
+{% endblock %}
+{% block script %}<script type="module" src="{% static 'engines/js/home.js' %}"></script>{% endblock %}

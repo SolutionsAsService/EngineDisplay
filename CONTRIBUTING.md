@@ -18,7 +18,7 @@ This is a static site: no build step.
 ```bash
 git clone https://github.com/SolutionsAsService/EngineDisplay
 cd EngineDisplay
-npx serve .
+pip install -r requirements.txt && python manage.py runserver
 ```
 
 Then open the printed localhost URL. Keep links relative so the site still deploys from any host.

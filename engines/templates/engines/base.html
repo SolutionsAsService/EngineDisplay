@@ -1,0 +1,38 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-root="{{ root }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}EngineDisplay: three engines at one scale{% endblock %}</title>
+<meta name="description" content="{% block desc %}{% endblock %}">
+<meta property="og:title" content="{% block ogtitle %}{{ self.title }}{% endblock %}">
+<meta property="og:description" content="{% block ogdesc %}{{ self.desc }}{% endblock %}">
+<meta property="og:image" content="{{ origin }}{% static 'engines/img/plate.png' %}">
+<meta property="og:url" content="{{ origin }}{{ request.path }}">
+<link rel="canonical" href="{{ origin }}{{ request.path }}">
+<link rel="icon" href="{% static 'engines/img/favicon.svg' %}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'engines/css/site.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body class="pg-{{ page }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="/">Engine<b>Display</b></a>
+  <nav class="nav" aria-label="Site">
+    <a href="/"{% if page == 'home' %} aria-current="page"{% endif %}>Engines</a>
+    {% for e in engines %}<a class="nav-{{ e.id }}" href="/{{ e.id }}"{% if page == e.id %} aria-current="page"{% endif %}><i aria-hidden="true"></i>{{ e.nav }}</a>{% endfor %}
+    <a href="/about"{% if page == 'about' %} aria-current="page"{% endif %}>How it’s made</a>
+  </nav>
+</header>
+<main id="main">
+{% block body %}{% endblock %}
+</main>
+<footer class="foot">
+  <p>Models are generic, illustrative engines built as parametric solids in FreeCAD {{ freecad }} by <code>cad/build_engines.py</code>; they are not any manufacturer’s design. Pages are rendered by Django from <code>models/engines.json</code> and frozen to static files. Source and STEP files: <a href="https://github.com/SolutionsAsService/EngineDisplay">github.com/SolutionsAsService/EngineDisplay</a>. MIT licence.</p>
+</footer>
+{% block script %}{% endblock %}
+</body>
+</html>
